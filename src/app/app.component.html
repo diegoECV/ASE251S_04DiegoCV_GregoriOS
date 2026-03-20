@@ -1,0 +1,63 @@
+<div class="app" [class.dark]="isDarkMode">
+  <div class="container">
+    <!-- Botones -->
+    <div class="buttons">
+      <button (click)="toggleDarkMode()">
+        <ion-icon name="moon-outline" *ngIf="!isDarkMode"></ion-icon>
+        <ion-icon name="sunny-outline" *ngIf="isDarkMode"></ion-icon>
+      </button>
+      <button (click)="toggleShowMore()">
+        <ion-icon name="chevron-down-outline" *ngIf="!showMore"></ion-icon>
+        <ion-icon name="chevron-up-outline" *ngIf="showMore"></ion-icon>
+      </button>
+    </div>
+
+    <!-- Tarjeta -->
+    <div class="card">
+      <!-- Header -->
+      <img [src]="image" alt="foto" class="photo">
+      <h1>{{ name }}</h1>
+      <p class="career">{{ career }}</p>
+      <p class="semester">{{ semester }}</p>
+
+      <!-- Contacto -->
+      <div class="contact">
+        <p><strong>Email:</strong> <a [href]="'mailto:' + email">{{ email }}</a></p>
+        <p><strong>Teléfono:</strong> {{ phone }}</p>
+        <p><strong>Ubicación:</strong> {{ city }}</p>
+      </div>
+
+      <!-- Enlaces -->
+      <div class="links">
+        <a [href]="github" target="_blank">
+          <ion-icon name="logo-github"></ion-icon> GitHub
+        </a>
+        <a [href]="linkedin" target="_blank">
+          <ion-icon name="briefcase-outline"></ion-icon> LinkedIn
+        </a>
+      </div>
+
+      <!-- Sobre mí -->
+      <div class="about">
+        <h3>Sobre mí</h3>
+        <p>{{ about }}</p>
+      </div>
+
+      <!-- Skills -->
+      <div class="skills">
+        <h3>Habilidades</h3>
+        <div class="skill-list">
+          <span class="skill" *ngFor="let skill of skills">{{ skill }}</span>
+        </div>
+      </div>
+
+      <!-- Más info -->
+      <div *ngIf="showMore" class="extra">
+        <h3>Formación</h3>
+        <p>Analisis de sistemas empresariales - Instituto</p>
+        <h3>Proyectos</h3>
+        <p>TODO App, E-commerce, Weather App</p>
+      </div>
+    </div>
+  </div>
+</div>
